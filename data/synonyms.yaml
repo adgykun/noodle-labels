@@ -1,0 +1,83 @@
+# 方便面配料同义词表 —— 待人工核对
+# 说明：
+#   1. 本表由项目初始化草稿生成，所有别名与归类均标注「待人工核对」，需人工对图/对官方标签确认后再用于正式结论。
+#   2. 匹配规则：别名按「子串」命中 ocr_text（英文别名忽略大小写），不做语义推断、不做模糊打分。
+#   3. 规范名（中文键）用于 fingerprint 的 syrup_system[] / umami_stack[] 输出；
+#      若 ocr_text 出现英文别名，输出仍为规范中文名，便于跨版本比对。
+#   4. 修改本表后必须重跑 scripts/validate.py，确保已有版本的指纹重算仍一致。
+
+note: "待人工核对"
+
+chicken_flavor_type:
+  flavor_powder:
+    - 鸡肉粉
+    - 鸡粉
+    - 鸡精粉
+    - 鸡肉调味粉
+    - 鸡味调味粉
+    - chicken flavor powder
+    - chicken powder
+  broth:
+    - 鸡汤
+    - 鸡骨汤
+    - 鸡高汤
+    - 高汤
+    - 鸡骨提取物
+    - 鸡肉提取物
+    - chicken broth
+    - chicken stock
+
+# 辣椒油树脂 = capsicum oleoresin = oleoresin capsicum
+capsicum_oleoresin:
+  - 辣椒油树脂
+  - capsicum oleoresin
+  - oleoresin capsicum
+
+# 辣椒红 = paprika extract = E160c
+paprika_oleoresin:
+  - 辣椒红
+  - 辣椒红素
+  - paprika extract
+  - paprika oleoresin
+  - E160c
+
+# 果葡糖浆 = high fructose corn syrup = HFCS
+syrup_system:
+  果葡糖浆:
+    - 果葡糖浆
+    - high fructose corn syrup
+    - HFCS
+  葡萄糖浆:
+    - 葡萄糖浆
+    - glucose syrup
+  麦芽糖浆:
+    - 麦芽糖浆
+    - maltose syrup
+  玉米糖浆:
+    - 玉米糖浆
+    - corn syrup
+  转化糖浆:
+    - 转化糖浆
+    - invert sugar syrup
+    - invert syrup
+
+# 味精 = E621；呈味核苷酸二钠 = disodium 5'-ribonucleotide = E635（或 E631+E627）；酵母抽提物 = yeast extract
+umami_stack:
+  味精:
+    - 味精
+    - 谷氨酸钠
+    - E621
+    - MSG
+    - monosodium glutamate
+  呈味核苷酸二钠:
+    - 呈味核苷酸二钠
+    - 5'-呈味核苷酸二钠
+    - 5’-呈味核苷酸二钠
+    - disodium 5'-ribonucleotide
+    - E635
+    - E631
+    - E627
+  酵母抽提物:
+    - 酵母抽提物
+    - 酵母提取物
+    - yeast extract

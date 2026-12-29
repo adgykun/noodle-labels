@@ -1,0 +1,88 @@
+# noodle-labels —— 中国方便面配料证据库
+
+收集商品页 / 包装上的**配料表证据图 ＋ 逐字转录 ＋ 结构化数据**，从火鸡面品类起步，可扩展到任意品类。
+
+**git 仓库即数据库**：图片是证据，YAML 是数据，commit 是版本史。
+
+核心卖点是「与三养配方的指纹比对」：用五项纯规则特征（`chicken_flavor_type`、`capsicum_oleoresin`、`paprika_oleoresin`、`syrup_system`、`umami_stack`）描述每款产品的鸡味与辣味体系，**不用 LLM 打分**，结果可重算、可复核。
+
+## 目录结构
+
+```
+data/
+  synonyms.yaml                # 同义词表（草稿，标注「待人工核对」）
+  <product-id>/
+    product.yaml               # 单品完整数据（含 versions[]）
+    YYYY-MM-DD.webp            # 仅裁剪的配料表区域证据图
+scripts/
+  fingerprint.py               # 五件套指纹规则引擎
+  validate.py                  # schema + 子串校验 + 指纹重算一致性 + 版本史保护
+  build_site.py                # Jinja2 渲染静态站到 site/
+  sync_off.py                  # Open Food Facts 官方 SDK 同步（默认 dry-run）
+templates/index.html.j2        # 静态站模板
+tests/                         # pytest 用例（含子串校验拦幻觉、指纹规则）
+site/                          # 生成的静态站（由 Pages 工作流自动构建）
+AGENTS.md                      # 数据铁律＋schema＋录入协议（供后续 AI 会话继承）
+```
+
+## 快速开始
+
+```bash
+pip install -r requirements.txt
+pytest -q                          # 跑全部单元测试
+python scripts/validate.py         # 校验全部 product.yaml
+python scripts/build_site.py       # 生成 site/index.html 与证据缩略图
+python scripts/fingerprint.py --text "配料：小麦粉、鸡肉粉、辣椒油树脂、果葡糖浆、味精"
+python scripts/sync_off.py         # 同步预演，默认 dry-run，不写入
+```
+
+CI（`.github/workflows/ci.yml`）在 PR 与 main 推送时跑 `pytest` ＋ `validate.py` ＋ 站点构建冒烟测试；Pages（`.github/workflows/pages.yml`）在 main 推送时先校验再部署 `site/`。
+
+## 录入流程
+
+详见 `AGENTS.md`（所有 AI 会话自动继承）。日常只需发配料表图片 ＋ 一行 `录入：品牌 产品名 [来源URL]`，助手会输出逐字转录的 `product.yaml` 与建议证据文件名 `YYYY-MM-DD.webp`；你核对并把裁剪图与 YAML 放入仓库后跑 `validate.py` 提交。
+
+四条铁律：
+
+1. 真实配料数据**只能来自你提供的图片或文本**，逐字转录，看不清用 `□` 占位，严禁按常识推断或补全；代码测试数据只用标注 `DEMO` 的虚构产品。
+2. `ocr_text` **只追加不修改**；配方改版在 `versions` 追加新条目，旧证据永久保留。
+3. `status` 一律 `unverified` 起步，**只有你明确说 "verified" 才可翻转**，脚本禁止自动改。
+4. 每条数据必填 `source_url` 和证据图路径；图片**只存裁剪的配料表区域**。
+
+`sections` 中每个提取成分都必须是 `ocr_text` 的逐字子串，否则 `validate.py` 报 `ai_inferred` 并拒绝入库；指纹重算不一致同样报错。
+
+## DEMO 种子数据
+
+`data/demo-instant-noodle/` 是**虚构品牌、虚构产品、占位图**，仅供代码测试与 CI 冒烟，`status: unverified`、`barcode: null`，不可作为真实配料证据引用，也会被 `sync_off.py` 自动跳过。
+
+## 同步到 Open Food Facts
+
+`scripts/sync_off.py` 使用 [openfoodfacts 官方 Python SDK](https://github.com/openfoodfacts/openfoodfacts-python)，仅筛选 **有 barcode 且 status=verified、ocr_text 无 `□`** 条目的最新版本，默认 `dry-run` 只打印拟提交 payload。
+
+实际推送需同时满足：
+
+```bash
+export OFF_USERNAME=... OFF_PASSWORD=...
+python scripts/sync_off.py --push --confirm-sync
+```
+
+**许可提醒**：`data/` 目录采用 **ODbL-1.0**，向 Open Food Facts 推送即按 ODbL 发布数据；推送前请确认你有权发布对应来源的配料表数据，并遵守 Open Food Facts 的 REUSE / 署名要求。
+
+## 图片政策
+
+- 仅保存**裁剪后的配料表区域**，不保存整包、整页或含个人隐私的画面；
+- 每条证据图在 `product.yaml` 中注明 `source_url` 与采集日期；
+- **权利人联系即删**：如品牌方或图片权利人提出异议，直接删除对应证据图与条目。
+
+## 免责声明
+
+配料表可能因批次、产地、配方改版而变化；**一切以实物包装为准**。本站数据为个人证据归档，不构成营养、过敏原或食用建议；`□` 表示转录时无法辨认的字符，不代表该处无内容。
+
+## 双许可
+
+| 范围 | 许可 |
+|---|---|
+| 代码（`scripts/`、`templates/`、CI 配置、测试） | **MIT** |
+| 数据（`data/` 目录：YAML 与证据图） | **ODbL-1.0** |
+
+`data/synonyms.yaml` 为初始化草稿，所有别名与分类均标注「待人工核对」，请在对图核验后再用于正式结论。

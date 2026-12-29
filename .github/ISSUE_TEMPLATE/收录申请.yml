@@ -1,0 +1,21 @@
+name: 收录申请
+description: 申请收录一款方便面（只需产品名和商品页链接）
+title: "[收录] "
+labels: ["收录申请"]
+body:
+  - type: input
+    id: product_name
+    attributes:
+      label: 产品名
+      description: 请写品牌 + 产品全名
+      placeholder: "例如：三养 火鸡面（辣鸡肉味拌面）"
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: 商品页链接
+      description: 官方商品页或可核验的销售页面链接
+      placeholder: "https://..."
+    validations:
+      required: true

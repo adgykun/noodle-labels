@@ -1,0 +1,8 @@
+inbox/
+.cache/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+site/
