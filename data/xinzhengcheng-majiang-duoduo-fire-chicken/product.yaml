@@ -1,0 +1,49 @@
+id: xinzhengcheng-majiang-duoduo-fire-chicken
+name: "麻酱多多火鸡面"
+brand: "芯蒸星（XIN ZHENG CHENG）"
+manufacturer: "河北华统食品有限公司"
+market: CN
+barcode: null
+status: unverified
+versions:
+  - as_of: "2026-08-21"
+    evidence: "data/xinzhengcheng-majiang-duoduo-fire-chicken/2026-08-21-03-page.jpg"
+    originals:
+      - "data/xinzhengcheng-majiang-duoduo-fire-chicken/2026-08-21-01-photo.jpg"
+      - "data/xinzhengcheng-majiang-duoduo-fire-chicken/2026-08-21-02-back.jpg"
+      - "data/xinzhengcheng-majiang-duoduo-fire-chicken/2026-08-21-03-page.jpg"
+    ingredient_crop: "data/xinzhengcheng-majiang-duoduo-fire-chicken/2026-08-21-ingredients-crop.webp"
+    source_url: null
+    ocr_text: |
+      食品名称：麻酱多多火鸡面
+      配料表：
+      面饼：小麦粉、棕榈油、淀粉、食用盐、聚丙烯酸钠、三聚磷酸钠、六偏磷酸钠、碳酸钠、碳酸钾、瓜尔胶、复配着色剂（栀子黄、红曲红、β-胡萝卜素、姜黄、核黄素、麦芽糊精）、特丁基对苯二酚。
+      火鸡调味包：饮用水、大豆油、白砂糖、番茄酱、酿造酱油（含焦糖色）、食用盐、味精、洋葱、大蒜、辣椒酱、辣椒粉、鸡肉粉≥1%（鸡肉、食用葡萄糖、味精、麦芽糊精、食用盐、呈味核苷酸二钠）、辣椒红、辣椒油树脂、柠檬酸、山梨酸钾、苯甲酸钠。
+      芝麻酱包（双包）：芝麻酱≥45%、食用植物油、花生酱、辣椒片、芝麻、香辛料、辣椒红。
+      菜包：芝麻、海苔。
+      致敏信息提示：本产品配料中含有麸质的谷物及其制品，大豆制品、花生制品。
+      生产商：河北华统食品有限公司
+      地址：河北省邢台市隆尧县华龙路中段
+      联系方式：0319-8238068，0319-8238066
+      产地：河北省邢台市
+      生产日期：见包装底部（主版面显示）  保质期：6个月
+      贮存条件：宜放置于干爽阴凉处，避免高温阳光直射。
+      食品生产许可证编号：SC10713052500240
+      产品标准代号：GB 17400
+      本产品：所用香辛料均采用国际惯用辐照杀菌技术处理。
+      温馨提示：如发现调味包胀包、破损，请勿食用！
+      净含量：147克（面饼111克，配料36克）
+      生产日期 2026 08 21 10:06
+      保质期至 2027 02 20 □
+      条码：6 970070 87964□
+    sections:
+      cake: [小麦粉, 棕榈油, 淀粉, 食用盐, 聚丙烯酸钠, 三聚磷酸钠, 六偏磷酸钠, 碳酸钠, 碳酸钾, 瓜尔胶, 栀子黄, 红曲红, β-胡萝卜素, 姜黄, 核黄素, 麦芽糊精, 特丁基对苯二酚]
+      sauce: [饮用水, 大豆油, 白砂糖, 番茄酱, 酿造酱油, 食用盐, 味精, 洋葱, 大蒜, 辣椒酱, 辣椒粉, 鸡肉粉, 鸡肉, 食用葡萄糖, 呈味核苷酸二钠, 辣椒红, 辣椒油树脂, 柠檬酸, 山梨酸钾, 苯甲酸钠, 芝麻酱, 食用植物油, 花生酱, 辣椒片, 芝麻, 香辛料]
+      vegetable: [芝麻, 海苔]
+    fingerprint:
+      chicken_flavor_type: flavor_powder
+      capsicum_oleoresin: true
+      paprika_oleoresin: true
+      syrup_system: []
+      umami_stack: [味精, 呈味核苷酸二钠]
+    ai_inferred: []

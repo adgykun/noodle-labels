@@ -5,6 +5,7 @@
 
 ## Checklist（逐项确认后再提交）
 
+- [ ] 已运行 `python scripts/check_duplicate.py`，无重复原图/条码；重复项已按同款追加版本处理，未重复建库
 - [ ] **用户发来的全部原图已原样上传**（原始字节、尺寸不变，未裁剪、未压缩、未筛选），放在 `data/<id>/` 下，按 `YYYY-MM-DD-01-front.jpg`、`-02-product.jpg`、`-03-ingredients.jpg` 命名
 - [ ] `evidence` 指向配料表原图，`originals` 列出全部原图；`ingredient_crop` 如有仅为辅助裁剪图，未替代原图
 - [ ] `source_url` 有链接则填、无则 `null`（不编造、不追问来源）

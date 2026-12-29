@@ -8,7 +8,8 @@
 
 1. **原图全部原样上传**：用户发来的商品图、包装正面、宣传图、配料表背面等每一张，都按原始字节保存并上传，不裁剪、不压缩、不筛选、不用裁剪图取代原图。命名 `data/<id>/YYYY-MM-DD-01-front.jpg`、`-02-product.jpg`、`-03-ingredients.jpg`…；`evidence` 指向配料表原图，`originals` 列出全部原图。
 2. **提取文字与裁剪图片是助手侧工作**：逐字转录 `ocr_text`、裁剪配料表区域由助手额外产出，裁剪图写进 `ingredient_crop` 仅作辅助核对，不能替代原图。
-3. **助手一次做完，用户不动手**：原图保存 → 转录 → 切段算指纹 → 写 YAML → 校验与构建 → 提交推送 → 确认 CI/Pages。不要让用户手动放文件、跑脚本或补来源链接。
+3. **助手一次做完，用户不动手**：**先跑去重检查** → 原图保存 → 转录 → 切段算指纹 → 写 YAML → 校验与构建 → 提交推送 → 确认 CI/Pages。不要让用户手动放文件、跑脚本或补来源链接。
+   - 防重复/防遗漏：`python scripts/check_duplicate.py <待录入原图...> --name "产品名" [--barcode 条码] [--ocr ocr.txt]`；不带参数运行可列出全部已收录产品与原图数。`DUPLICATE_IMAGE` 表示原图字节已存在直接跳过；`DUPLICATE_BARCODE` / `SIMILAR_NAME` / `SIMILAR_OCR` 表示可能是同款，核对后若为换配方就在该产品 `versions` 追加新条目，不重复建库。
 4. **不把早期提示词当硬性铁律**：怎么方便怎么来、结构规整即可；`source_url` 有则填、无则 `null`，不编造、不追问。仅保留下方防错底线（不推断成分、旧版本不删改、脚本不改 `status`、DEMO 非真实证据）。
 
 ## 一、数据约定
@@ -67,6 +68,7 @@ versions:                     # 按 as_of 递增，改版只追加
 
 用户发来配料表图片（可附一句产品名或来源 URL）后，助手一次做完：
 
+0. **录入前跑 `python scripts/check_duplicate.py <原图...> --name "产品名"`**：查原图 SHA-256、条码、产品名与配料表相似度；重复图跳过、同款走追加版本，避免上传量大时重复或遗忘。
 1. **原样保存并上传全部原图**：按 `YYYY-MM-DD-01-front.jpg`、`-02-product.jpg`、`-03-ingredients.jpg` 等命名放进 `data/<id>/`，保持原始字节与尺寸不变；
 2. **逐字转录 `ocr_text` ＋ 裁剪辅助图**：看不清用 `□` 占位、保留括号嵌套，图中可见条码和生产日期一并读出；另截一份配料表区域作为 `ingredient_crop` 供核对，不替代原图；
 3. **切分三段 `sections`**、按 `data/synonyms.yaml` 计算 `fingerprint`、确认 `ai_inferred: []`；

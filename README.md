@@ -12,7 +12,7 @@
 
 1. **原图全部原样上传**：用户发来的商品图、包装正面、宣传图、配料表背面等**每一张都按原始字节保存并上传**，禁止裁剪、压缩、筛选或只留裁剪图。命名 `data/<id>/YYYY-MM-DD-01-front.jpg`、`-02-product.jpg`、`-03-ingredients.jpg`…；`evidence` 指向配料表原图，`originals` 列出全部原图。
 2. **转录与裁剪是助手侧加工**：逐字转录 `ocr_text`、裁剪配料表区域由助手额外完成；裁剪图只作为 `ingredient_crop` 辅助核对图，**不能替代原图**。
-3. **全流程由助手完成**：保存原图 → 逐字转录（含可见条码/生产日期）→ 切 `sections`、算 `fingerprint` → 写 `product.yaml` → 跑 `validate.py` + `build_site.py` → commit/push 并确认 Pages，不要求用户手动放文件或跑脚本。
+3. **全流程由助手完成**：**先跑 `check_duplicate.py` 去重** → 保存原图 → 逐字转录（含可见条码/生产日期）→ 切 `sections`、算 `fingerprint` → 写 `product.yaml` → 跑 `validate.py` + `build_site.py` → commit/push 并确认 Pages，不要求用户手动放文件或跑脚本。
 4. **不追问来源链接**：`source_url` 有就填、没有就写 `null`，不编造、不为来源反复追问；`status` 默认 `unverified`，用户明确说 verified 才翻转。
 5. **怎么方便怎么来、结构规整即可**：早期提示词不是项目所有者写的，不视为硬性铁律；仅保留防错底线（不按常识推断成分、旧版本不删改、脚本不自动改 `status`、DEMO 不作真实证据）。
 
@@ -30,6 +30,7 @@ data/
 scripts/
   fingerprint.py               # 五件套指纹规则引擎
   validate.py                  # schema + 子串校验 + 指纹重算一致性 + 版本史保护
+  check_duplicate.py           # 录入前去重：原图 SHA-256 / 条码 / 产品名 / 配料表相似度
   build_site.py                # Jinja2 渲染静态站到 site/
   sync_off.py                  # Open Food Facts 官方 SDK 同步（默认 dry-run）
 templates/index.html.j2        # 静态站模板
@@ -43,6 +44,7 @@ AGENTS.md                      # 数据约定＋schema＋全自动录入流程�
 ```bash
 pip install -r requirements.txt
 pytest -q                          # 跑全部单元测试
+python scripts/check_duplicate.py  # 查看已收录库存；带图片参数则做录入前去重检查
 python scripts/validate.py         # 校验全部 product.yaml
 python scripts/build_site.py       # 生成 site/index.html 与证据缩略图
 python scripts/fingerprint.py --text "配料：小麦粉、鸡肉粉、辣椒油树脂、果葡糖浆、味精"
@@ -50,6 +52,24 @@ python scripts/sync_off.py         # 同步预演，默认 dry-run，不写入
 ```
 
 CI（`.github/workflows/ci.yml`）在 PR 与 main 推送时跑 `pytest` ＋ `validate.py` ＋ 站点构建冒烟测试；Pages（`.github/workflows/pages.yml`）在 main 推送时先校验再部署 `site/`。
+
+## 去重与防遗漏
+
+上传量大时，录入前先跑 `scripts/check_duplicate.py`，四层检测避免重复上传和「忘记已录过」：
+
+| 检测 | 依据 | 处理方式 |
+|---|---|---|
+| `DUPLICATE_IMAGE` | 原图 SHA-256 字节完全一致 | 直接跳过，不重复上传 |
+| `DUPLICATE_BARCODE` | 条码与已收录产品相同 | 同款换配方 → 在已有产品 `versions` 追加新条目 |
+| `SIMILAR_NAME` | 产品名相似度 ≥ 0.85 | 核对是否同一款 |
+| `SIMILAR_OCR` | 配料表相似度 ≥ 0.88（低于阈值时也会打印最接近分数） | 核对后决定新建或追加版本 |
+
+```bash
+python scripts/check_duplicate.py                                  # 已收录库存清单
+python scripts/check_duplicate.py a.jpg b.jpg --name "产品名"       # 录入前检查
+python scripts/check_duplicate.py --barcode 6970070879209 --ocr ocr.txt
+python scripts/check_duplicate.py --strict a.jpg                   # 发现重复时退出码 2
+```
 
 ## 录入流程
 
