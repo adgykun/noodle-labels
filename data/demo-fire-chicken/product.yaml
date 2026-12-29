@@ -1,7 +1,7 @@
 # ⚠️ DEMO 种子数据：虚构品牌、虚构产品、占位图，仅供代码测试与 CI 验证。
 # 严禁把本条当作真实配料证据引用；真实录入必须来自用户提供的图片或文本。
-id: demo-instant-noodle
-name: "DEMO 火山鸡味拌面（虚构测试样本）"
+id: demo-fire-chicken
+name: "DEMO 火鸡面（虚构测试样本）"
 brand: "DEMO 虚构食品厂"
 manufacturer: "DEMO Noodle Lab (FICTIONAL)"
 market: CN
@@ -9,7 +9,7 @@ barcode: null
 status: unverified
 versions:
   - as_of: "2026-01-01"
-    evidence: "data/demo-instant-noodle/demo-placeholder.webp"
+    evidence: "data/demo-fire-chicken/demo-placeholder.webp"
     source_url: "https://example.invalid/demo/DEMO-NOT-A-REAL-PRODUCT"
     ocr_text: |
       DEMO 虚构样本，非真实配料表，仅供代码测试，禁止作为证据引用。

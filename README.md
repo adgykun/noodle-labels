@@ -1,6 +1,6 @@
-# noodle-labels —— 中国方便面配料证据库
+# noodle-labels —— 中国火鸡面配料证据库
 
-收集商品页 / 包装上的**配料表证据图 ＋ 逐字转录 ＋ 结构化数据**，从火鸡面品类起步，可扩展到任意品类。
+专注**火鸡面**品类：收集商品页 / 包装上的**配料表证据图 ＋ 逐字转录 ＋ 结构化数据**，用于与三养等配方的指纹比对。
 
 **git 仓库即数据库**：图片是证据，YAML 是数据，commit 是版本史。
 
@@ -86,7 +86,7 @@ python scripts/check_duplicate.py --strict a.jpg                   # 发现重�
 
 ## DEMO 种子数据
 
-`data/demo-instant-noodle/` 是**虚构品牌、虚构产品、占位图**，仅供代码测试与 CI 冒烟，`status: unverified`、`barcode: null`，不可作为真实配料证据引用，也会被 `sync_off.py` 自动跳过。
+`data/demo-fire-chicken/` 是**虚构品牌、虚构产品、占位图**，仅供代码测试与 CI 冒烟，`status: unverified`、`barcode: null`，不可作为真实配料证据引用，也会被 `sync_off.py` 自动跳过。
 
 ## 同步到 Open Food Facts
 

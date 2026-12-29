@@ -14,7 +14,7 @@ def _clone(tmp_path: Path) -> Path:
 
 
 def _demo_path(root: Path) -> Path:
-    return root / "data" / "demo-instant-noodle" / "product.yaml"
+    return root / "data" / "demo-fire-chicken" / "product.yaml"
 
 
 def test_demo_seed_passes_validation():
@@ -56,7 +56,7 @@ def test_status_and_evidence_rules(tmp_path):
     p = _demo_path(root)
     doc = yaml.safe_load(p.read_text(encoding="utf-8"))
     doc["status"] = "verified_by_script"
-    doc["versions"][0]["evidence"] = "data/demo-instant-noodle/not-exists.webp"
+    doc["versions"][0]["evidence"] = "data/demo-fire-chicken/not-exists.webp"
     doc["versions"][0]["source_url"] = "not-a-url"
     p.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
     errors = validate_all(root, check_history=False)
@@ -75,7 +75,7 @@ def test_empty_source_url_allowed(tmp_path):
 
 
 def test_ocr_text_append_only_against_head(synonyms):
-    p = ROOT / "data" / "demo-instant-noodle" / "product.yaml"
+    p = ROOT / "data" / "demo-fire-chicken" / "product.yaml"
     doc = yaml.safe_load(p.read_text(encoding="utf-8"))
     head = {
         "2025-12-01": {"ocr_text": "更早的版本"},
@@ -93,7 +93,7 @@ def test_sync_off_dry_run_filters(tmp_path):
     # 构造一个符合同步条件的条目
     d = root / "data" / "sync-candidate"
     d.mkdir()
-    (root / "data" / "demo-instant-noodle" / "demo-placeholder.webp").replace(
+    (root / "data" / "demo-fire-chicken" / "demo-placeholder.webp").replace(
         d / "evidence.webp"
     )
     doc = yaml.safe_load((_demo_path(root)).read_text(encoding="utf-8"))
