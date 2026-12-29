@@ -22,7 +22,7 @@ scripts/
 templates/index.html.j2        # 静态站模板
 tests/                         # pytest 用例（含子串校验拦幻觉、指纹规则）
 site/                          # 生成的静态站（由 Pages 工作流自动构建）
-AGENTS.md                      # 数据铁律＋schema＋录入协议（供后续 AI 会话继承）
+AGENTS.md                      # 数据约定＋schema＋全自动录入流程（供后续 AI 会话继承）
 ```
 
 ## 快速开始
@@ -40,14 +40,14 @@ CI（`.github/workflows/ci.yml`）在 PR 与 main 推送时跑 `pytest` ＋ `val
 
 ## 录入流程
 
-详见 `AGENTS.md`（所有 AI 会话自动继承）。日常只需发配料表图片 ＋ 一行 `录入：品牌 产品名 [来源URL]`，助手会输出逐字转录的 `product.yaml` 与建议证据文件名 `YYYY-MM-DD.webp`；你核对并把裁剪图与 YAML 放入仓库后跑 `validate.py` 提交。
+详见 `AGENTS.md`（所有 AI 会话自动继承）。日常只需发配料表图片，助手会一次完成裁剪证据图、逐字转录、写 `product.yaml`、跑校验与构建、提交推送并确认 Pages 上线，**无需用户动手或补来源链接**。
 
-四条铁律：
+数据约定：
 
-1. 真实配料数据**只能来自你提供的图片或文本**，逐字转录，看不清用 `□` 占位，严禁按常识推断或补全；代码测试数据只用标注 `DEMO` 的虚构产品。
+1. 真实配料数据**只来自用户提供的图片或文本**，逐字转录，看不清用 `□` 占位，不按常识推断或补全；代码测试数据只用标注 `DEMO` 的虚构产品。
 2. `ocr_text` **只追加不修改**；配方改版在 `versions` 追加新条目，旧证据永久保留。
-3. `status` 一律 `unverified` 起步，**只有你明确说 "verified" 才可翻转**，脚本禁止自动改。
-4. 每条数据必填 `source_url` 和证据图路径；图片**只存裁剪的配料表区域**。
+3. `status` 默认 `unverified`，用户明确说 `verified` 时才翻转，脚本禁止自动改。
+4. 图片**只存裁剪的配料表区域**；`source_url` 有则填、无则 `null`，不编造。
 
 `sections` 中每个提取成分都必须是 `ocr_text` 的逐字子串，否则 `validate.py` 报 `ai_inferred` 并拒绝入库；指纹重算不一致同样报错。
 
@@ -71,7 +71,7 @@ python scripts/sync_off.py --push --confirm-sync
 ## 图片政策
 
 - 仅保存**裁剪后的配料表区域**，不保存整包、整页或含个人隐私的画面；
-- 每条证据图在 `product.yaml` 中注明 `source_url` 与采集日期；
+- 每条证据图在 `product.yaml` 中注明 `as_of` 采集日期，有商品页来源时填 `source_url`；
 - **权利人联系即删**：如品牌方或图片权利人提出异议，直接删除对应证据图与条目。
 
 ## 免责声明

@@ -57,12 +57,21 @@ def test_status_and_evidence_rules(tmp_path):
     doc = yaml.safe_load(p.read_text(encoding="utf-8"))
     doc["status"] = "verified_by_script"
     doc["versions"][0]["evidence"] = "data/demo-instant-noodle/not-exists.webp"
-    doc["versions"][0]["source_url"] = ""
+    doc["versions"][0]["source_url"] = "not-a-url"
     p.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
     errors = validate_all(root, check_history=False)
     assert any("status 必须是" in e for e in errors)
     assert any("evidence 文件不存在" in e for e in errors)
     assert any("source_url" in e for e in errors)
+
+
+def test_empty_source_url_allowed(tmp_path):
+    root = _clone(tmp_path)
+    p = _demo_path(root)
+    doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    doc["versions"][0]["source_url"] = None
+    p.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    assert validate_all(root, check_history=False) == []
 
 
 def test_ocr_text_append_only_against_head(synonyms):

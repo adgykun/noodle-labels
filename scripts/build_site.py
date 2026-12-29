@@ -52,7 +52,7 @@ def _load_products(root: Path, out_dir: Path) -> list[dict[str, Any]]:
                     "as_of": str(v.get("as_of", "")),
                     "evidence": evidence,
                     "thumb": thumb,
-                    "source_url": str(v.get("source_url", "")),
+                    "source_url": str(v.get("source_url") or ""),
                     "ocr_text": str(v.get("ocr_text", "")).strip(),
                     "sections": v.get("sections") or {},
                     "ai_inferred": v.get("ai_inferred") or [],

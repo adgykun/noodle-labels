@@ -90,7 +90,7 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); co
     <h3>{{ p.name }} <span class="badge {{ p.status }}">{{ p.status }}</span></h3>
     <div class="meta">{{ v.as_of }} · {{ p.brand }} · 证据：<code>{{ v.evidence }}</code></div>
     <img src="{{ v.thumb }}" alt="{{ p.name }} {{ v.as_of }} 配料表证据缩略图" loading="lazy">
-    <p class="meta">来源：<a href="{{ v.source_url }}" target="_blank" rel="noopener">{{ v.source_url }}</a></p>
+    <p class="meta">来源：{% if v.source_url %}<a href="{{ v.source_url }}" target="_blank" rel="noopener">{{ v.source_url }}</a>{% else %}实物包装拍摄（无商品页链接）{% endif %}</p>
   </div>
   {% endif %}
   {% endfor %}
@@ -129,7 +129,7 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); co
     <time>{{ v.as_of }}</time>
     <strong>{{ p.name }}</strong>
     <span class="badge {{ p.status }}">{{ p.status }}</span>
-    <div class="meta">配方记录 · 证据 <code>{{ v.evidence }}</code> · <a href="{{ v.source_url }}" target="_blank" rel="noopener">来源</a></div>
+    <div class="meta">配方记录 · 证据 <code>{{ v.evidence }}</code> · {% if v.source_url %}<a href="{{ v.source_url }}" target="_blank" rel="noopener">来源</a>{% else %}实物包装拍摄（无商品页链接）{% endif %}</div>
     <details><summary>查看逐字转录 ocr_text</summary><pre>{{ v.ocr_text }}</pre></details>
   </li>
   {% endfor %}

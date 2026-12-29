@@ -156,9 +156,10 @@ def validate_product(
             elif not ev_path.is_file():
                 errors.append(f"{tag}: evidence 文件不存在: {evidence}")
 
-        source_url = str(v.get("source_url", ""))
-        if not source_url.startswith(("http://", "https://")):
-            errors.append(f"{tag}: source_url 必须是完整的 http(s) 链接")
+        source_url = v.get("source_url")
+        if source_url is not None and source_url != "":
+            if not isinstance(source_url, str) or not source_url.startswith(("http://", "https://")):
+                errors.append(f"{tag}: source_url 必须为空或完整的 http(s) 链接")
 
         ocr_text = v.get("ocr_text")
         if not isinstance(ocr_text, str) or not ocr_text.strip():
