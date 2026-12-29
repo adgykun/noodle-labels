@@ -14,8 +14,12 @@ body:
   - type: input
     id: source_url
     attributes:
-      label: 商品页链接
-      description: 官方商品页或可核验的销售页面链接
+      label: 商品页链接（选填）
+      description: 有就填，没有可留空；不需要为来源链接反复追问
       placeholder: "https://..."
     validations:
-      required: true
+      required: false
+  - type: markdown
+    attributes:
+      value: |
+        **上传要求**：请直接发商品图与配料表原图，助手会原样保存并上传全部原图；逐字转录与配料表裁剪由助手额外完成，详见 [README.md](../../README.md) 与 [AGENTS.md](../../AGENTS.md)。

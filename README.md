@@ -6,6 +6,16 @@
 
 核心卖点是「与三养配方的指纹比对」：用五项纯规则特征（`chicken_flavor_type`、`capsicum_oleoresin`、`paprika_oleoresin`、`syrup_system`、`umami_stack`）描述每款产品的鸡味与辣味体系，**不用 LLM 打分**，结果可重算、可复核。
 
+## 上传要求（给 AI / 贡献者，必读，最高优先级）
+
+> 项目所有者明确要求，以后任何 AI 会话处理录入时一律照此执行。详细约定见 [AGENTS.md](AGENTS.md)。
+
+1. **原图全部原样上传**：用户发来的商品图、包装正面、宣传图、配料表背面等**每一张都按原始字节保存并上传**，禁止裁剪、压缩、筛选或只留裁剪图。命名 `data/<id>/YYYY-MM-DD-01-front.jpg`、`-02-product.jpg`、`-03-ingredients.jpg`…；`evidence` 指向配料表原图，`originals` 列出全部原图。
+2. **转录与裁剪是助手侧加工**：逐字转录 `ocr_text`、裁剪配料表区域由助手额外完成；裁剪图只作为 `ingredient_crop` 辅助核对图，**不能替代原图**。
+3. **全流程由助手完成**：保存原图 → 逐字转录（含可见条码/生产日期）→ 切 `sections`、算 `fingerprint` → 写 `product.yaml` → 跑 `validate.py` + `build_site.py` → commit/push 并确认 Pages，不要求用户手动放文件或跑脚本。
+4. **不追问来源链接**：`source_url` 有就填、没有就写 `null`，不编造、不为来源反复追问；`status` 默认 `unverified`，用户明确说 verified 才翻转。
+5. **怎么方便怎么来、结构规整即可**：早期提示词不是项目所有者写的，不视为硬性铁律；仅保留防错底线（不按常识推断成分、旧版本不删改、脚本不自动改 `status`、DEMO 不作真实证据）。
+
 ## 目录结构
 
 ```

@@ -5,8 +5,9 @@
 
 ## Checklist（逐项确认后再提交）
 
-- [ ] 证据图仅保留**裁剪后的配料表区域**，不含无关包装/个人隐私，且放在 `data/<id>/` 下
-- [ ] 每条数据都填写了 `source_url` 和证据图路径 `evidence`
+- [ ] **用户发来的全部原图已原样上传**（原始字节、尺寸不变，未裁剪、未压缩、未筛选），放在 `data/<id>/` 下，按 `YYYY-MM-DD-01-front.jpg`、`-02-product.jpg`、`-03-ingredients.jpg` 命名
+- [ ] `evidence` 指向配料表原图，`originals` 列出全部原图；`ingredient_crop` 如有仅为辅助裁剪图，未替代原图
+- [ ] `source_url` 有链接则填、无则 `null`（不编造、不追问来源）
 - [ ] `ocr_text` 已**对图逐字核对**，看不清处用 `□` 占位，保留括号嵌套，未做任何常识补全
 - [ ] 图中可见的条码 / 生产日期已一并读出并记录（条码填入 `barcode`，生产日期写入转录备注或提交说明）
 - [ ] `sections.{cake,sauce,vegetable}` 的每个成分都是 `ocr_text` 的逐字子串
