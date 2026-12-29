@@ -78,6 +78,24 @@ def _head_versions(root: Path) -> dict[str, dict[str, dict[str, Any]]]:
     return result
 
 
+def _check_image_ref(errors: list[str], root: Path, tag: str, field: str, ref: Any) -> None:
+    s = str(ref or "")
+    if not s:
+        errors.append(f"{tag}: {field} 不能为空")
+        return
+    p = (root / s).resolve()
+    try:
+        rel = p.relative_to(root.resolve()).as_posix()
+    except ValueError:
+        rel = ""
+    if not rel or not rel.startswith("data/"):
+        errors.append(f"{tag}: {field} 必须位于 data/ 内且为相对路径: {s}")
+    elif p.suffix.lower() not in ALLOWED_IMAGE_EXT:
+        errors.append(f"{tag}: {field} 仅允许 webp/png/jpg/jpeg: {s}")
+    elif not p.is_file():
+        errors.append(f"{tag}: {field} 文件不存在: {s}")
+
+
 def validate_product(
     path: Path,
     root: Path,
@@ -155,6 +173,17 @@ def validate_product(
                 errors.append(f"{tag}: evidence 仅允许 webp/png/jpg/jpeg: {evidence}")
             elif not ev_path.is_file():
                 errors.append(f"{tag}: evidence 文件不存在: {evidence}")
+
+        # 用户原图（原样保存）与辅助裁剪图
+        originals = v.get("originals")
+        if originals is not None:
+            if not isinstance(originals, list) or not originals:
+                errors.append(f"{tag}: originals 必须是非空图片路径列表")
+            else:
+                for ref in originals:
+                    _check_image_ref(errors, root, tag, "originals", ref)
+        if v.get("ingredient_crop") is not None:
+            _check_image_ref(errors, root, tag, "ingredient_crop", v["ingredient_crop"])
 
         source_url = v.get("source_url")
         if source_url is not None and source_url != "":

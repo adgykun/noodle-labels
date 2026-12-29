@@ -13,7 +13,10 @@ data/
   synonyms.yaml                # 同义词表（草稿，标注「待人工核对」）
   <product-id>/
     product.yaml               # 单品完整数据（含 versions[]）
-    YYYY-MM-DD.webp            # 仅裁剪的配料表区域证据图
+    YYYY-MM-DD-01-front.jpg    # 用户原图，原样保存上传
+    YYYY-MM-DD-02-product.jpg
+    YYYY-MM-DD-03-ingredients.jpg
+    YYYY-MM-DD-ingredients-crop.webp  # 助手裁剪的配料表辅助图
 scripts/
   fingerprint.py               # 五件套指纹规则引擎
   validate.py                  # schema + 子串校验 + 指纹重算一致性 + 版本史保护
@@ -40,14 +43,14 @@ CI（`.github/workflows/ci.yml`）在 PR 与 main 推送时跑 `pytest` ＋ `val
 
 ## 录入流程
 
-详见 `AGENTS.md`（所有 AI 会话自动继承）。日常只需发配料表图片，助手会一次完成裁剪证据图、逐字转录、写 `product.yaml`、跑校验与构建、提交推送并确认 Pages 上线，**无需用户动手或补来源链接**。
+详见 `AGENTS.md`（所有 AI 会话自动继承）。日常只需发商品图与配料表图片，助手会一次完成**原图原样保存上传**、逐字转录、裁剪辅助图、写 `product.yaml`、跑校验与构建、提交推送并确认 Pages 上线，**无需用户动手或补来源链接**。
 
 数据约定：
 
 1. 真实配料数据**只来自用户提供的图片或文本**，逐字转录，看不清用 `□` 占位，不按常识推断或补全；代码测试数据只用标注 `DEMO` 的虚构产品。
 2. `ocr_text` **只追加不修改**；配方改版在 `versions` 追加新条目，旧证据永久保留。
 3. `status` 默认 `unverified`，用户明确说 `verified` 时才翻转，脚本禁止自动改。
-4. 图片**只存裁剪的配料表区域**；`source_url` 有则填、无则 `null`，不编造。
+4. 用户发来的**原图全部原样保存并上传**，不裁剪不压缩；裁剪配料表区域只是助手额外生成的辅助核对图。`source_url` 有则填、无则 `null`，不编造。
 
 `sections` 中每个提取成分都必须是 `ocr_text` 的逐字子串，否则 `validate.py` 报 `ai_inferred` 并拒绝入库；指纹重算不一致同样报错。
 
@@ -70,8 +73,8 @@ python scripts/sync_off.py --push --confirm-sync
 
 ## 图片政策
 
-- 仅保存**裁剪后的配料表区域**，不保存整包、整页或含个人隐私的画面；
-- 每条证据图在 `product.yaml` 中注明 `as_of` 采集日期，有商品页来源时填 `source_url`；
+- **原样保存用户提供的全部原图**（商品正面、宣传页、配料表背面等），不裁剪、不压缩；另附裁剪配料表区域作辅助核对，不外传其它内容；
+- 每条证据在 `product.yaml` 中注明 `as_of` 采集日期，有商品页来源时填 `source_url`；
 - **权利人联系即删**：如品牌方或图片权利人提出异议，直接删除对应证据图与条目。
 
 ## 免责声明

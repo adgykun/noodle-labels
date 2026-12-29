@@ -7,7 +7,7 @@
 1. **真实配料只来自用户提供的图片或文本**：逐字转录，看不清用 `□` 占位，保留括号嵌套，不按常识推断或补全任何成分；代码测试数据只用标注 `DEMO` 的虚构产品。
 2. **`versions` 只追加不修改**：配方改版追加新 `as_of` 条目，旧版本的 `ocr_text` 与证据图永久保留。
 3. **`status` 默认 `unverified`**：用户明确说 `verified` 时才翻转，脚本禁止自动改。
-4. **证据图只存裁剪的配料表区域**；`source_url` 有链接就填，没有就留 `null`，不编造、不为来源链接反复追问用户。
+4. **用户发来的商品图与配料表原图全部原样保存并上传**，不裁剪、不压缩、不替换；`evidence` 指向配料表原图，`originals` 列出全部原图，`ingredient_crop` 是助手额外裁剪的配料表辅助图。`source_url` 有链接就填，没有就留 `null`，不编造、不追问。
 
 ## 二、product.yaml schema
 
@@ -21,7 +21,9 @@ barcode: string | null        # 8~14 位数字字符串；不可见填 null，�
 status: unverified | verified # 仅用户显式授权可改为 verified
 versions:                     # 按 as_of 递增，改版只追加
   - as_of: "YYYY-MM-DD"       # 生产日期或证据采集日期
-    evidence: "data/<id>/YYYY-MM-DD.webp"   # 裁剪的配料表区域图，相对仓库根
+    evidence: "data/<id>/YYYY-MM-DD-03-ingredients.jpg"  # 主证据：配料表原图
+    originals: [string]           # 用户发来的全部原图路径，原样保存
+    ingredient_crop: "data/<id>/YYYY-MM-DD-ingredients-crop.webp"  # 助手裁剪的辅助图，可选
     source_url: "https://..." | null        # 可选
     ocr_text: |               # 逐字转录，看不清用 □，保留括号嵌套
       ...
@@ -56,10 +58,10 @@ versions:                     # 按 as_of 递增，改版只追加
 
 用户发来配料表图片（可附一句产品名或来源 URL）后，助手一次做完：
 
-1. **裁剪证据图**：只截配料表区域，存为 `data/<id>/YYYY-MM-DD.webp`；
-2. **逐字转录 `ocr_text`**：看不清用 `□` 占位、保留括号嵌套，图中可见条码和生产日期一并读出；
+1. **原样保存并上传全部原图**：按 `YYYY-MM-DD-01-front.jpg`、`-02-product.jpg`、`-03-ingredients.jpg` 等命名放进 `data/<id>/`，保持原始字节与尺寸不变；
+2. **逐字转录 `ocr_text` ＋ 裁剪辅助图**：看不清用 `□` 占位、保留括号嵌套，图中可见条码和生产日期一并读出；另截一份配料表区域作为 `ingredient_crop` 供核对，不替代原图；
 3. **切分三段 `sections`**、按 `data/synonyms.yaml` 计算 `fingerprint`、确认 `ai_inferred: []`；
-4. **写 `product.yaml`**：`source_url` 有则填、无则 `null`，`status: unverified`；
+4. **写 `product.yaml`**：`evidence` 指向配料表原图，`originals` 列出全部原图，`ingredient_crop` 指向裁剪辅助图；`source_url` 有则填、无则 `null`，`status: unverified`；
 5. **跑 `python scripts/validate.py` 与 `python scripts/build_site.py`**，通过后 `git commit && git push`；
 6. **确认 CI 与 Pages 成功**，把线上链接与指纹结果回复用户。
 

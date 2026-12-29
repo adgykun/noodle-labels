@@ -38,20 +38,34 @@ def _load_products(root: Path, out_dir: Path) -> list[dict[str, Any]]:
         versions: list[dict[str, Any]] = []
         for v in sorted(doc.get("versions", []), key=lambda x: str(x.get("as_of", "")), reverse=True):
             evidence = str(v.get("evidence", ""))
-            thumb = ""
-            ev_path = (root / evidence).resolve() if evidence else None
-            if ev_path and ev_path.is_file():
-                rel_dst = Path("evidence") / pid / f"{v.get('as_of', 'unknown')}{ev_path.suffix.lower()}"
+
+            def _publish(ref: str) -> str:
+                if not ref:
+                    return ""
+                p = (root / ref).resolve()
+                if not p.is_file():
+                    return ""
+                rel_dst = Path("evidence") / pid / p.name
                 dst = out_dir / rel_dst
                 dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(ev_path, dst)
-                thumb = rel_dst.as_posix()
+                shutil.copy2(p, dst)
+                return rel_dst.as_posix()
+
+            thumb = _publish(evidence)
+            originals = [
+                {"src": src, "name": Path(str(ref)).name}
+                for ref in (v.get("originals") or [])
+                if (src := _publish(str(ref)))
+            ]
+            crop = _publish(str(v.get("ingredient_crop") or ""))
             fp = v.get("fingerprint") or {}
             versions.append(
                 {
                     "as_of": str(v.get("as_of", "")),
                     "evidence": evidence,
                     "thumb": thumb,
+                    "originals": originals,
+                    "crop": crop,
                     "source_url": str(v.get("source_url") or ""),
                     "ocr_text": str(v.get("ocr_text", "")).strip(),
                     "sections": v.get("sections") or {},
@@ -99,7 +113,7 @@ def build(root: Path = ROOT, out_dir: Path | None = None) -> Path:
         synonyms=synonyms,
         product_count=len(products),
         version_count=sum(len(p["versions"]) for p in products),
-        evidence_count=sum(1 for p in products for v in p["versions"] if v["thumb"]),
+        evidence_count=sum(len(v["originals"]) or (1 if v["thumb"] else 0) for p in products for v in p["versions"]),
     )
     (out / "index.html").write_text(html, encoding="utf-8")
     return out / "index.html"

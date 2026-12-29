@@ -7,7 +7,12 @@ barcode: "6970070879209"
 status: unverified
 versions:
   - as_of: "2026-11-20"
-    evidence: "data/xinzhengcheng-tengjiao-fire-chicken/2026-11-20.webp"
+    evidence: "data/xinzhengcheng-tengjiao-fire-chicken/2026-11-20-03-ingredients.jpg"
+    originals:
+      - "data/xinzhengcheng-tengjiao-fire-chicken/2026-11-20-01-front.jpg"
+      - "data/xinzhengcheng-tengjiao-fire-chicken/2026-11-20-02-product.jpg"
+      - "data/xinzhengcheng-tengjiao-fire-chicken/2026-11-20-03-ingredients.jpg"
+    ingredient_crop: "data/xinzhengcheng-tengjiao-fire-chicken/2026-11-20-ingredients-crop.webp"
     source_url: null
     ocr_text: |
       食品名称：双倍辣藤椒麻酱火鸡面（油炸方便面）

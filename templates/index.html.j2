@@ -46,7 +46,7 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); co
   <div class="stats">
     <span>产品 <b>{{ product_count }}</b></span>
     <span>版本 <b>{{ version_count }}</b></span>
-    <span>证据图 <b>{{ evidence_count }}</b></span>
+    <span>原图 <b>{{ evidence_count }}</b></span>
     <span>状态：<b>unverified</b> 起步，仅人工确认后翻转</span>
   </div>
 </header>
@@ -81,15 +81,24 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); co
 </table>
 <p class="note">五件套指纹由 <code>scripts/fingerprint.py</code> 按 <code>data/synonyms.yaml</code> 纯规则计算，不使用 LLM 打分；同义词表标注「待人工核对」。</p>
 
-<h2>证据缩略图与来源</h2>
+<h2>原图与裁剪辅助图</h2>
 <div class="cards">
 {% for p in products %}
   {% for v in p.versions %}
-  {% if v.thumb %}
+  {% if v.thumb or v.originals %}
   <div class="card">
     <h3>{{ p.name }} <span class="badge {{ p.status }}">{{ p.status }}</span></h3>
-    <div class="meta">{{ v.as_of }} · {{ p.brand }} · 证据：<code>{{ v.evidence }}</code></div>
-    <img src="{{ v.thumb }}" alt="{{ p.name }} {{ v.as_of }} 配料表证据缩略图" loading="lazy">
+    <div class="meta">{{ v.as_of }} · {{ p.brand }} · 主证据：<code>{{ v.evidence }}</code></div>
+    {% for img in v.originals %}
+    <img src="{{ img.src }}" alt="{{ p.name }} {{ v.as_of }} 原图 {{ img.name }}" loading="lazy">
+    <p class="meta">原图：<a href="{{ img.src }}" target="_blank" rel="noopener">{{ img.name }}</a></p>
+    {% endfor %}
+    {% if v.crop %}
+    <details><summary>裁剪配料表区域（辅助核对）</summary>
+      <img src="{{ v.crop }}" alt="{{ p.name }} {{ v.as_of }} 裁剪配料表" loading="lazy">
+      <p class="meta"><a href="{{ v.crop }}" target="_blank" rel="noopener">查看裁剪图</a></p>
+    </details>
+    {% endif %}
     <p class="meta">来源：{% if v.source_url %}<a href="{{ v.source_url }}" target="_blank" rel="noopener">{{ v.source_url }}</a>{% else %}实物包装拍摄（无商品页链接）{% endif %}</p>
   </div>
   {% endif %}
@@ -137,7 +146,7 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); co
 </ul>
 
 <footer>
-  以实物包装为准；本站仅收录裁剪的配料表区域证据图，注明来源，权利人联系即删。
+  以实物包装为准；本站原样保存用户提供的原图，并另附裁剪配料表区域辅助核对，注明来源，权利人联系即删。
   代码 MIT；<code>data/</code> 目录 ODbL-1.0。DEMO 条目为虚构测试数据，不可作为证据引用。
 </footer>
 </main>

@@ -115,3 +115,18 @@ def test_sync_off_dry_run_filters(tmp_path):
         yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8"
     )
     assert collect_sync_items(root) == []
+
+
+def test_originals_and_crop_must_exist(tmp_path):
+    root = _clone(tmp_path)
+    pid = "xinzhengcheng-tengjiao-fire-chicken"
+    p = root / "data" / pid / "product.yaml"
+    doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+    assert validate_all(root, check_history=False) == []
+
+    doc["versions"][0]["originals"].append(f"data/{pid}/missing.jpg")
+    doc["versions"][0]["ingredient_crop"] = f"data/{pid}/missing-crop.webp"
+    p.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+    errors = validate_all(root, check_history=False)
+    assert any("originals 文件不存在" in e for e in errors)
+    assert any("ingredient_crop 文件不存在" in e for e in errors)
