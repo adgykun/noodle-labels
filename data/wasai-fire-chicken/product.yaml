@@ -1,0 +1,51 @@
+id: wasai-fire-chicken
+name: "哇噻火鸡面（油炸方便面）"
+brand: "哇噻"
+manufacturer: "河北华统食品有限公司"
+market: CN
+barcode: null
+status: unverified
+versions:
+  - as_of: "2026-12-30"
+    evidence: "data/wasai-fire-chicken/2026-12-30-03-ingredients.jpg"
+    originals:
+      - "data/wasai-fire-chicken/2026-12-30-01-front.jpg"
+      - "data/wasai-fire-chicken/2026-12-30-02-product.jpg"
+      - "data/wasai-fire-chicken/2026-12-30-03-ingredients.jpg"
+      - "data/wasai-fire-chicken/2026-12-30-04-product-info.jpg"
+    ingredient_crop: "data/wasai-fire-chicken/2026-12-30-ingredients-crop.webp"
+    source_url: null
+    ocr_text: |
+      食品名称：哇噻火鸡面（油炸方便面）
+      配料表：
+      面饼：小麦粉、淀粉、棕榈油、食用盐、聚丙烯酸钠、三聚磷酸钠、六偏磷酸钠、碳酸钠、碳酸钾、瓜尔胶、复配着色剂（栀子黄、红曲红、β—胡萝卜素、姜黄、麦芽糊精）、特丁基对苯二酚
+      酱包：饮用水、大豆油、白砂糖、番茄酱、酿造酱油（含焦糖色）、食用盐、味精、洋葱、大蒜、辣椒酱、辣椒粉、鸡肉粉≥1%（鸡肉、食用葡萄糖、味精、麦芽糊精、食用盐、呈味核苷酸二钠）、食用香精、辣椒红、辣椒油树脂、柠檬酸、山梨酸钾、苯甲酸钠
+      菜包：芝麻、海苔
+      致敏信息：本产品配料中含有麸质的谷物及其制品，大豆制品。
+      产品标准代号：GB 17400
+      食品生产许可证编号：SC10713052500240
+      制造商：河北华统食品有限公司
+      产地：河北省邢台市
+      地址：河北省邢台市隆尧县华龙路中段
+      生产日期：见包装正面
+      保质期：6个月
+      销售热线：0319-8238068 0319-8238066
+      贮存方法：宜放置干爽阴凉处，避免高温阳光直射
+      温馨提示：如发现调味包胀包、破损，请勿食用！
+      营养成分表（每100克 营养素参考值%）：
+      能量 1707千焦 20%
+      蛋白质 7.2克 12%
+      脂肪 19.2克 32%
+      碳水化合物 51.4克 17%
+      钠 1766毫克 88%
+    sections:
+      cake: [小麦粉, 淀粉, 棕榈油, 食用盐, 聚丙烯酸钠, 三聚磷酸钠, 六偏磷酸钠, 碳酸钠, 碳酸钾, 瓜尔胶, 栀子黄, 红曲红, β—胡萝卜素, 姜黄, 麦芽糊精, 特丁基对苯二酚]
+      sauce: [饮用水, 大豆油, 白砂糖, 番茄酱, 酿造酱油, 焦糖色, 味精, 洋葱, 大蒜, 辣椒酱, 辣椒粉, 鸡肉粉, 鸡肉, 食用葡萄糖, 麦芽糊精, 呈味核苷酸二钠, 食用香精, 辣椒红, 辣椒油树脂, 柠檬酸, 山梨酸钾, 苯甲酸钠]
+      vegetable: [芝麻, 海苔]
+    fingerprint:
+      chicken_flavor_type: flavor_powder
+      capsicum_oleoresin: true
+      paprika_oleoresin: true
+      syrup_system: []
+      umami_stack: [味精, 呈味核苷酸二钠]
+    ai_inferred: []
