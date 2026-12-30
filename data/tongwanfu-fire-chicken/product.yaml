@@ -1,0 +1,39 @@
+id: tongwanfu-fire-chicken
+name: "同碗福韩式火鸡拌面"
+brand: "同碗福"
+manufacturer: "商丘市同福食品有限公司"
+market: CN
+barcode: null
+status: unverified
+versions:
+  - as_of: "2026-12-30"
+    evidence: "data/tongwanfu-fire-chicken/2026-12-30-01-placeholder.png"
+    originals:
+      - "data/tongwanfu-fire-chicken/2026-12-30-01-placeholder.png"
+    source_url: null
+    ocr_text: |
+      产品名称：同碗福韩式火鸡拌面
+      行业分类：食品饮料
+      净含量：580g
+      包装形式：袋（5小包）
+      储存方法：请放于阴凉干燥处、避免高温、潮湿及阳光直射。
+      保质期：6个月
+      食用方法：1.面饼用600ml沸腾的水煮4分钟。（根据个人口感定时间）2.将水倒掉，然后倒入酱包搅拌至均匀。3.再倒入干料包即可享用。
+      配料表
+      面饼：小麦粉、棕榈油、淀粉、食用盐、火锅鸡粉(1%)、食品添加剂(六偏磷酸钠、焦磷酸钠、聚丙烯酸钠、特丁基对苯二酚、核黄素)
+      酱料包：精炼植物油、酱油、辣椒酱、白砂糖、味精、洋葱、蒜、食用盐、辣椒粉、香辛料、火鸡调味粉平均5克(火鸡肉粉、食用盐、白砂糖)、辣椒红、辣椒油树脂、食用香精香料、阿斯巴甜(含苯丙氨酸)、山梨酸钾
+      配料注释：本产品：香辛料、脱水海苔和芝麻采用国际惯用辐照杀菌技术处理。
+      干料包：芝麻、脱水海苔
+      生产商：商丘市同福食品有限公司
+      数据来源：FoodTalks食品产品库（据天猫食尚物语食品专营店介绍）
+    sections:
+      cake: [小麦粉, 棕榈油, 淀粉, 食用盐, 火锅鸡粉, 六偏磷酸钠, 焦磷酸钠, 聚丙烯酸钠, 特丁基对苯二酚, 核黄素]
+      sauce: [精炼植物油, 酱油, 辣椒酱, 白砂糖, 味精, 洋葱, 蒜, 食用盐, 辣椒粉, 香辛料, 火鸡调味粉, 火鸡肉粉, 辣椒红, 辣椒油树脂, 食用香精香料, 阿斯巴甜, 山梨酸钾]
+      vegetable: [芝麻, 脱水海苔]
+    fingerprint:
+      chicken_flavor_type: flavor_powder
+      capsicum_oleoresin: true
+      paprika_oleoresin: true
+      syrup_system: []
+      umami_stack: [味精]
+    ai_inferred: []

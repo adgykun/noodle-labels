@@ -1,0 +1,37 @@
+id: sanyang-buldak-cream-fire-chicken
+name: "三养火鸡面奶油味"
+brand: "三养"
+manufacturer: null
+market: CN
+barcode: null
+status: unverified
+versions:
+  - as_of: "2026-12-30"
+    evidence: "data/sanyang-buldak-cream-fire-chicken/2026-12-30-01-placeholder.png"
+    originals:
+      - "data/sanyang-buldak-cream-fire-chicken/2026-12-30-01-placeholder.png"
+    source_url: "https://www.foodtalks.cn/product/9212"
+    ocr_text: |
+      产品名称：三养火鸡面奶油味
+      行业分类：食品饮料
+      净含量：650g
+      包装形式：袋（5小袋）
+      储存方法：请置于阴凉干燥处，避免阳光直射，开封后请尽快食用完毕。
+      食用方法：1.把面饼放入600ml的开水中煮5分钟。2.锅内留下约8汤匙左右的水，放入酱料包和粉料包搅拌均匀后即可食用。
+      配料表
+      面饼：小麦粉、醋酸酯淀粉、棕榈油、食用盐、磷脂、聚甘油脂肪酸酯、碳酸钾、碳酸钠、磷酸氢二钠、瓜尔胶、维生素E、食用香精、核黄素、柠檬酸
+      酱料包：水、酿造酱油、白砂糖、食用香精(烤肉味)、食用香精(鸡肉味)、辣椒粉、红甜椒调味粉(红甜椒粉、味精)、大豆油、洋葱、红甜椒粉、辣椒油、食用香精(鸡汁味)、大蒜、醋酸酯淀粉、食用香精(辣椒味)、辣椒油树脂、黑胡椒粉、咖喱粉、乳酸菌发酵粉(乳酸乳球菌乳酸亚种、食用香精、麦芽糊精)
+      粉料包：调制乳粉、白砂糖、乳粉、食用盐、干酪粉、奶油粉、醋酸酯淀粉、欧芹、甜椒粉、大蒜粉、大豆油
+      进口商/代理商：宁波保税区宁兴优贝国际贸易有限公司
+      数据来源：FoodTalks食品产品库（据天猫盛源来旗舰店介绍）
+    sections:
+      cake: [小麦粉, 醋酸酯淀粉, 棕榈油, 食用盐, 磷脂, 聚甘油脂肪酸酯, 碳酸钾, 碳酸钠, 磷酸氢二钠, 瓜尔胶, 维生素E, 食用香精, 核黄素, 柠檬酸]
+      sauce: [水, 酿造酱油, 白砂糖, 食用香精(烤肉味), 食用香精(鸡肉味), 辣椒粉, 红甜椒调味粉, 红甜椒粉, 味精, 大豆油, 洋葱, 辣椒油, 食用香精(鸡汁味), 大蒜, 食用香精(辣椒味), 辣椒油树脂, 黑胡椒粉, 咖喱粉, 乳酸菌发酵粉, 乳酸乳球菌乳酸亚种, 麦芽糊精, 调制乳粉, 乳粉, 干酪粉, 奶油粉, 欧芹, 甜椒粉, 大蒜粉]
+      vegetable: []
+    fingerprint:
+      chicken_flavor_type: none
+      capsicum_oleoresin: true
+      paprika_oleoresin: false
+      syrup_system: []
+      umami_stack: [味精]
+    ai_inferred: []

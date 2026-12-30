@@ -1,0 +1,38 @@
+id: hantai-fire-chicken
+name: "韩太火鸡拌面"
+brand: "韩太"
+manufacturer: "广西南宁市韩太食品有限责任公司"
+market: CN
+barcode: null
+status: unverified
+versions:
+  - as_of: "2026-12-30"
+    evidence: "data/hantai-fire-chicken/2026-12-30-01-placeholder.png"
+    originals:
+      - "data/hantai-fire-chicken/2026-12-30-01-placeholder.png"
+    source_url: null
+    ocr_text: |
+      产品名称：韩太火鸡拌面
+      行业分类：食品饮料
+      净含量：113g
+      包装形式：袋
+      储存方法：置放于干爽阴凉处，避免高温阳光直射。
+      保质期：6个月
+      食用方法：1.将面饼放入600ml沸水中，泡3分钟。2.泡好后，倒出大部分面汤 倒入辣酱包，搅拌均匀。3.倒入海苔芝麻包，劲辣火鸡拌面即可享用。
+      配料表
+      面饼：小麦粉、精炼棕榈油、醋酸酯淀粉、食用盐、谷朊粉、碳酸钠、聚丙烯酸钠、六偏磷酸钠、三聚磷酸钠、焦磷酸钠、黄原胶、单双甘油脂肪酸酯、羧甲基纤维素钠、栀子黄、核黄素
+      调味酱包：精炼植物油、白砂糖、鸡油、辣椒酱、番茄酱、食用盐、谷氨酸钠、辣椒粉(含量4%)、酿造酱油、火鸡调味肉粉(添加量3%)、酵母抽提物、洋葱粉、大蒜粉、黑胡椒粉、5'-呈味核苷酸二钠、辣椒红、辣椒油树脂、阿斯巴甜(含苯丙氨酸)、山梨酸钾
+      实物包：炒芝麻、脱水海苔
+      生产商：广西南宁市韩太食品有限责任公司
+      数据来源：FoodTalks食品产品库（据天猫韩太旗舰店介绍）
+    sections:
+      cake: [小麦粉, 精炼棕榈油, 醋酸酯淀粉, 食用盐, 谷朊粉, 碳酸钠, 聚丙烯酸钠, 六偏磷酸钠, 三聚磷酸钠, 焦磷酸钠, 黄原胶, 单双甘油脂肪酸酯, 羧甲基纤维素钠, 栀子黄, 核黄素]
+      sauce: [精炼植物油, 白砂糖, 鸡油, 辣椒酱, 番茄酱, 食用盐, 谷氨酸钠, 辣椒粉, 酿造酱油, 火鸡调味肉粉, 酵母抽提物, 洋葱粉, 大蒜粉, 黑胡椒粉, 5'-呈味核苷酸二钠, 辣椒红, 辣椒油树脂, 阿斯巴甜, 山梨酸钾]
+      vegetable: [炒芝麻, 脱水海苔]
+    fingerprint:
+      chicken_flavor_type: flavor_powder
+      capsicum_oleoresin: true
+      paprika_oleoresin: true
+      syrup_system: []
+      umami_stack: [味精, 呈味核苷酸二钠, 酵母抽提物]
+    ai_inferred: []

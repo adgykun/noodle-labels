@@ -1,0 +1,39 @@
+id: baixiang-xiaolongxia-fire-chicken
+name: "白象小龙虾拌面（大辣娇）"
+brand: "白象"
+manufacturer: "白象食品股份有限公司"
+market: CN
+barcode: null
+status: unverified
+versions:
+  - as_of: "2026-12-30"
+    evidence: "data/baixiang-xiaolongxia-fire-chicken/2026-12-30-01-placeholder.png"
+    originals:
+      - "data/baixiang-xiaolongxia-fire-chicken/2026-12-30-01-placeholder.png"
+    source_url: "https://www.foodtalks.cn/product/7764"
+    ocr_text: |
+      产品名称：白象小龙虾拌面
+      行业分类：食品饮料
+      品牌：白象
+      净含量：595g
+      包装形式：提（5袋）
+      储存方法：置于阴凉干燥处，避免高温阳光直射
+      保质期：6个月
+      食用方法：1、把面饼放入600mL的开水中泡4分钟；2、面条沥干水分（适量留一些水），将酱包拌匀；3、加入菜包就开始享受美味吧！可以根据喜好加些食材更美味。
+      配料表
+      面饼：小麦粉、精炼棕榈油、淀粉、醋酸酯淀粉、谷朊粉、食用盐、六偏磷酸钠、三聚磷酸钠、聚丙烯酸钠、海藻酸钠、瓜尔胶、单双甘油脂肪酸酯、碳酸钠、二丁基羟基甲苯、抗坏血酸棕榈酸酯、栀子黄
+      调料酱包：水、酱油(含山梨酸钾)、精炼植物油、郫县豆瓣、蚝油、香辛料、味精、洋葱、白砂糖、白酒、芝麻油、食用盐、食用香精、虾粉、果葡糖浆、辣椒油树脂、辣椒红、醋酸酯淀粉、5'-呈味核苷酸二钠、琥珀酸二钠、阿斯巴甜(含苯丙氨酸)、黄原胶、山梨酸钾
+      蔬菜包：芝麻、干紫菜
+      生产商：白象食品股份有限公司、山东白象食品有限公司、南京白象食品有限公司、白象食品股份有限公司湖南分公司、白象食品股份有限公司山西分公司、吉林白象食品有限公司、高碑店白象食品有限公司、四川白象食品有限公司
+      数据来源：FoodTalks食品产品库（据天猫白象旗舰店介绍）
+    sections:
+      cake: [小麦粉, 精炼棕榈油, 淀粉, 醋酸酯淀粉, 谷朊粉, 食用盐, 六偏磷酸钠, 三聚磷酸钠, 聚丙烯酸钠, 海藻酸钠, 瓜尔胶, 单双甘油脂肪酸酯, 碳酸钠, 二丁基羟基甲苯, 抗坏血酸棕榈酸酯, 栀子黄]
+      sauce: [水, 酱油, 山梨酸钾, 精炼植物油, 郫县豆瓣, 蚝油, 香辛料, 味精, 洋葱, 白砂糖, 白酒, 芝麻油, 食用盐, 食用香精, 虾粉, 果葡糖浆, 辣椒油树脂, 辣椒红, 5'-呈味核苷酸二钠, 琥珀酸二钠, 阿斯巴甜, 黄原胶]
+      vegetable: [芝麻, 干紫菜]
+    fingerprint:
+      chicken_flavor_type: none
+      capsicum_oleoresin: true
+      paprika_oleoresin: true
+      syrup_system: [果葡糖浆]
+      umami_stack: [味精, 呈味核苷酸二钠]
+    ai_inferred: []
