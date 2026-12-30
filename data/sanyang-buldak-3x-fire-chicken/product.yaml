@@ -1,0 +1,51 @@
+id: sanyang-buldak-3x-fire-chicken
+name: "三养三倍辣鸡肉味拌面（油炸方便面）"
+brand: "三养"
+manufacturer: "三养食品(株)"
+market: CN
+barcode: "8801073142978"
+status: unverified
+versions:
+  - as_of: "2026-12-30"
+    evidence: "data/sanyang-buldak-3x-fire-chicken/2026-12-30-03-ingredients.jpg"
+    originals:
+      - "data/sanyang-buldak-3x-fire-chicken/2026-12-30-01-front.jpg"
+      - "data/sanyang-buldak-3x-fire-chicken/2026-12-30-02-front-detail.jpg"
+      - "data/sanyang-buldak-3x-fire-chicken/2026-12-30-03-ingredients.jpg"
+      - "data/sanyang-buldak-3x-fire-chicken/2026-12-30-04-back-2.jpg"
+      - "data/sanyang-buldak-3x-fire-chicken/2026-12-30-05-front-3.jpg"
+      - "data/sanyang-buldak-3x-fire-chicken/2026-12-30-06-prepared.jpg"
+    ingredient_crop: "data/sanyang-buldak-3x-fire-chicken/2026-12-30-ingredients-crop.webp"
+    source_url: null
+    ocr_text: |
+      三养三倍辣鸡肉味拌面(油炸方便面)
+      净含量：面饼+方便调料 140克X5包
+      面饼：107克X5包
+      原产国：韩国
+      配料：面饼(小麦粉，醋酸酯淀粉，棕榈油，谷朊粉，食用盐，磷脂，碳酸钾，碳酸钠，磷酸氢二钠，瓜尔胶，维生素E，核黄素，柠檬酸，食用香精)，复合调味酱包(水，酱油，白砂糖，食用香精(鸡肉味)，食用香精(烤鸡味)，辣椒粉，大豆油，食用香精(辣椒味)，红甜椒粉，洋葱，谷氨酸钠，大蒜，醋酸酯淀粉，辣椒油树脂，黑胡椒粉，咖喱粉)，配菜包(烤芝麻，烤紫菜)。
+      致敏物质提示：本产品含有麸质的谷物制品，大豆制品。
+      进口商/代理商：三养食品(上海)有限公司
+      地址：上海市闵行区申昆路2377号4幢901-2102室
+      消费者服务热线：400-058-8090
+      生产日期：见包装正上方或顶部喷码处(年/月/日)
+      保质期至：见包装正面上方或顶部喷码处(年/月/日)
+      贮存条件：请置于阴凉干燥处，避免阳光直射。
+      在华注册编号：CKOR20012205170129
+      营养成分表（每份(140克) NRV%）：
+      能量 2327千焦 28%
+      蛋白质 12.6克 21%
+      脂肪 19.2克 32%
+      碳水化合物 82.5克 28%
+      钠 1582毫克 79%
+      条码：8801073142978
+    sections:
+      cake: [小麦粉, 醋酸酯淀粉, 棕榈油, 谷朊粉, 食用盐, 磷脂, 碳酸钾, 碳酸钠, 磷酸氢二钠, 瓜尔胶, 维生素E, 核黄素, 柠檬酸, 食用香精]
+      sauce: [水, 酱油, 白砂糖, 食用香精(鸡肉味), 食用香精(烤鸡味), 辣椒粉, 大豆油, 食用香精(辣椒味), 红甜椒粉, 洋葱, 谷氨酸钠, 大蒜, 醋酸酯淀粉, 辣椒油树脂, 黑胡椒粉, 咖喱粉]
+      vegetable: [烤芝麻, 烤紫菜]
+    fingerprint:
+      chicken_flavor_type: none
+      capsicum_oleoresin: true
+      paprika_oleoresin: false
+      syrup_system: []
+      umami_stack: [味精]
+    ai_inferred: []
