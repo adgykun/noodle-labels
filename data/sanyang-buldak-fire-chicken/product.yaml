@@ -1,0 +1,48 @@
+id: sanyang-buldak-fire-chicken
+name: "三养辣鸡肉味拌面（油炸方便面）"
+brand: "三养"
+manufacturer: "三养食品(株)"
+market: CN
+barcode: "8801073140578"
+status: unverified
+versions:
+  - as_of: "2026-12-30"
+    evidence: "data/sanyang-buldak-fire-chicken/2026-12-30-03-ingredients.jpg"
+    originals:
+      - "data/sanyang-buldak-fire-chicken/2026-12-30-01-front.jpg"
+      - "data/sanyang-buldak-fire-chicken/2026-12-30-02-product.jpg"
+      - "data/sanyang-buldak-fire-chicken/2026-12-30-03-ingredients.jpg"
+      - "data/sanyang-buldak-fire-chicken/2026-12-30-04-product-info.jpg"
+    ingredient_crop: "data/sanyang-buldak-fire-chicken/2026-12-30-ingredients-crop.webp"
+    source_url: null
+    ocr_text: |
+      配料：面饼(小麦粉，醋酸酯淀粉，棕榈油，谷朊粉，食用盐，甘油，磷脂，聚甘油脂肪酸酯，瓜尔胶，碳酸钾，碳酸钠，磷酸氢二钠，维生素E，食用香精，核黄素，柠檬酸)，复合调味酱包(水，酱油味复合调味料(含5'-呈味核苷酸二钠，甜菊糖苷)，白砂糖，烤鸡肉味复合调味料(含谷氨酸钠，5'-呈味核苷酸二钠)，鸡肉味复合调味料(含谷氨酸钠，5'-呈味核苷酸二钠)，辣鸡肉味固体复合调味料(含5'-肌苷酸二钠，5'-鸟苷酸二钠)，辣椒味复合调味料(含谷氨酸钠)，大豆油，洋葱，辣椒籽油，辣椒，大蒜，鸡汤味复合调味料(含5'-呈味核苷酸二钠)，醋酸酯淀粉，食用香精，辣椒油树脂，黑胡椒粉，鸡肉□味复合调味料(含5'-呈味核苷酸二钠))，料包(芝麻，紫菜)。
+      致敏物质提示：本产品含有含麸质的谷物制品和大豆制品。
+      贮存条件：请置于阴凉干燥处，避免阳光直射。
+      进口商/代理商：三养食品(上海)有限公司
+      地址：上海市闵行区申昆路2377号4幢301-2102室
+      境外生产企业在华注册编号：CKOR20012205170127
+      本产品包装上的外文还包含品牌信息、生产线、经典口味、回收信息等内容。
+      营养成分表（每份140克 NRV%）：
+      能量 2365千焦 28%
+      蛋白质 12.9克 22%
+      脂肪 18.3克 31%
+      —饱和脂肪 8.3克 42%
+      碳水化合物 86.4克 29%
+      —糖 7.4克
+      钠 1848毫克 92%
+      儿童青少年应避免过量摄入盐油糖。
+      三养食品(株) 消费者服务热线400-058-8090
+      原产国：韩国
+      条码：8801073140578
+    sections:
+      cake: [小麦粉, 醋酸酯淀粉, 棕榈油, 谷朊粉, 食用盐, 甘油, 磷脂, 聚甘油脂肪酸酯, 瓜尔胶, 碳酸钾, 碳酸钠, 磷酸氢二钠, 维生素E, 食用香精, 核黄素, 柠檬酸]
+      sauce: [水, 酱油味复合调味料, 5'-呈味核苷酸二钠, 甜菊糖苷, 白砂糖, 烤鸡肉味复合调味料, 谷氨酸钠, 鸡肉味复合调味料, 辣鸡肉味固体复合调味料, 5'-肌苷酸二钠, 5'-鸟苷酸二钠, 辣椒味复合调味料, 大豆油, 洋葱, 辣椒籽油, 辣椒, 大蒜, 鸡汤味复合调味料, 醋酸酯淀粉, 辣椒油树脂, 黑胡椒粉, 鸡肉□味复合调味料]
+      vegetable: [芝麻, 紫菜]
+    fingerprint:
+      chicken_flavor_type: broth
+      capsicum_oleoresin: true
+      paprika_oleoresin: false
+      syrup_system: []
+      umami_stack: [味精, 呈味核苷酸二钠]
+    ai_inferred: []
