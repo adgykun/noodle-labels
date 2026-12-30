@@ -1,0 +1,58 @@
+id: baixiang-creamychicken-fire-chicken
+name: "白象大辣娇奶油炒鸡味拌面（Artificial Creamy Hot Chicken Flavor，美国出口五连包）"
+brand: "白象"
+manufacturer: null
+market: EXPORT
+barcode: "6935270659778"
+status: unverified
+versions:
+  - as_of: "2026-12-30"
+    evidence: "data/baixiang-creamychicken-fire-chicken/2026-12-30-02-ingredients.jpg"
+    originals:
+      - "data/baixiang-creamychicken-fire-chicken/2026-12-30-01-front.jpg"
+      - "data/baixiang-creamychicken-fire-chicken/2026-12-30-02-ingredients.jpg"
+    ingredient_crop: "data/baixiang-creamychicken-fire-chicken/2026-12-30-ingredients-crop.webp"
+    source_url: "https://www.theramenrater.com/2026/02/04/5445-baixiang-artificial-creamy-hot-chicken-flavor-instant-noodles-china"
+    ocr_text: |
+      Artificial Creamy Hot Chicken Flavor Instant Noodles 奶油炒鸡味拌面
+      白象 SUPER CHILI!!! 大辣娇
+      STIR-FRIED INSTANT NOODLES 拌面
+      NET WEIGHT: 19.75 OZ (112g×5)　5 PACKS / PAQUETS
+      配料
+      面饼：小麦粉、精炼棕榈油(含特丁基对苯二酚)、木薯淀粉、醋酸酯淀粉、食用盐、谷朊粉(小麦面筋蛋白)、六偏磷酸钠、三聚磷酸钠、海藻酸钠、单硬脂酸甘油酯、瓜尔胶、碳酸钠。
+      调味酱包：精炼棕榈油、醋酸酯淀粉、洋葱、辣椒粉、芝麻油、食用香精（含花生、大豆）、酱油（含大豆、小麦）、辣椒红、柠檬酸。
+      调味粉包：白砂糖、醋酸酯淀粉、食用盐、味精、香辛料、芝麻、酵母抽提物、5'-鸟苷酸二钠、5'-肌苷酸二钠、□、食用香精。
+      致敏原信息：本产品含有麸质谷物制品、大豆制品、芝麻制品、花生制品。有关致敏原请参阅配料表中粗体成分。
+      Ingredients
+      Noodles: wheat flour, refined palm oil (contains TBHQ), tapioca starch, acetate starch, edible salt, gluten flour (wheat gluten protein), sodium hexametaphosphate, sodium tripolyphosphate, sodium alginate, glyceryl monostearate, guar gum, sodium carbonate.
+      Sauce Pack: refined palm oil, acetate starch, onion, chili powder, sesame oil, food flavors (contains peanut, soybean), soy sauce (contains soybean, wheat), paprika red, citric acid.
+      Seasoning Pack: sugar, acetate starch, edible salt, monosodium glutamate, spices, sesame, yeast extract, disodium 5'-guanylate, disodium 5'-inosinate, laver, food flavors.
+      Allergen Notice: This product contains wheat, gluten, soy, sesame, and peanut products. For allergens, please see ingredients in bold font.
+      Nutrition Facts 营养成分表（本包含有1份，摄取份量：1 Pack/1袋(112g)）：
+      Calories 总热量 530
+      Total Fat 总脂肪 23g 29%
+      Saturated Fat 饱和脂肪 11g 55%
+      Trans Fat 反型脂肪 0g
+      Cholesterol 胆固醇 0mg 0%
+      Sodium 钠 1250mg 54%
+      Total Carbohydrate 总碳水化合物 71g 26%
+      Dietary Fiber 膳食纤维 2g 7%
+      Total Sugars 糖 6g（Includes 3g Added Sugars 含添加糖 6%）
+      Protein 蛋白质 10g
+      Vitamin D 维他命D 0mcg 0%
+      Calcium 钙 30mg 2%
+      Iron 铁 1mg 6%
+      Potassium 钾 140mg 2%
+      分销商：Braisun Food Group（进口分销贴纸）
+      条码：6935270659778
+    sections:
+      cake: [小麦粉, 精炼棕榈油, 特丁基对苯二酚, 木薯淀粉, 醋酸酯淀粉, 食用盐, 谷朊粉, 小麦面筋蛋白, 六偏磷酸钠, 三聚磷酸钠, 海藻酸钠, 单硬脂酸甘油酯, 瓜尔胶, 碳酸钠]
+      sauce: [精炼棕榈油, 醋酸酯淀粉, 洋葱, 辣椒粉, 芝麻油, 食用香精, 酱油, 辣椒红, 柠檬酸, 白砂糖, 味精, 香辛料, 芝麻, 酵母抽提物, 5'-鸟苷酸二钠, 5'-肌苷酸二钠]
+      vegetable: []
+    fingerprint:
+      chicken_flavor_type: unknown
+      capsicum_oleoresin: false
+      paprika_oleoresin: true
+      syrup_system: []
+      umami_stack: [味精, 酵母抽提物]
+    ai_inferred: []
