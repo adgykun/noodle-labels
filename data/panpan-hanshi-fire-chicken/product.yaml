@@ -1,0 +1,42 @@
+id: panpan-hanshi-fire-chicken
+name: "韩式风味火鸡面"
+brand: "盼盼"
+manufacturer: null
+market: CN
+barcode: null
+status: unverified
+versions:
+  - as_of: "2026-12-30"
+    evidence: "data/panpan-hanshi-fire-chicken/2026-12-30-03-ingredients.jpg"
+    originals:
+      - "data/panpan-hanshi-fire-chicken/2026-12-30-01-front.jpg"
+      - "data/panpan-hanshi-fire-chicken/2026-12-30-03-ingredients.jpg"
+    source_url: null
+    ocr_text: |
+      产品名称：韩式风味火鸡面
+      保质期：180天
+      产品配料：
+      面饼：小麦粉、植物油、淀粉、醋酸酯淀粉、食用盐、谷朊粉、复配水分保持增稠剂（碳酸钠、聚丙烯酸钠、六偏磷酸钠、瓜尔胶、黄原胶、焦磷酸钠、三聚磷酸钠、磷酸二氢钠、海藻酸钠、卡拉胶、单，双甘油脂肪酸酯）、复配乳化剂（甘油、聚甘油脂肪酸酯、磷脂）、复配着色剂（核黄素、栀子黄）、复配抗氧化剂（二丁基羟基甲苯、抗坏血酸棕榈酸酯）。
+      酱包：酿造酱油（含焦糖色）、植物油、番茄酱、大豆油、白砂糖、葱、味精、辣椒粉（辐照）、蒜、食品用香精、火鸡味复合调味料（含火鸡肉0.5%）（≥1.4%）、姜、辣椒油树脂、辣椒红、5'-呈味核苷酸二钠、胡椒粉（辐照）、芝麻油、黄原胶、山梨酸钾、三氯蔗糖。
+      调味菜包：芝麻、海苔、香葱片。
+      致敏原信息：含有小麦、大豆成分。
+      营养成分表（每100g/NRV%）：
+      能量 1809千焦 22%
+      蛋白质 9.2克 15%
+      脂肪 16.0克 27%
+      —饱和脂肪 6.5克 33%
+      碳水化合物 62.4克 21%
+      —糖 2.3克
+      钠 874毫克 44%
+      儿童青少年应避免过量摄入盐油糖。
+    sections:
+      cake: [小麦粉, 植物油, 淀粉, 醋酸酯淀粉, 食用盐, 谷朊粉, 碳酸钠, 聚丙烯酸钠, 六偏磷酸钠, 瓜尔胶, 黄原胶, 焦磷酸钠, 三聚磷酸钠, 磷酸二氢钠, 海藻酸钠, 卡拉胶, 单，双甘油脂肪酸酯, 甘油, 聚甘油脂肪酸酯, 磷脂, 核黄素, 栀子黄, 二丁基羟基甲苯, 抗坏血酸棕榈酸酯]
+      sauce: [酿造酱油, 植物油, 番茄酱, 大豆油, 白砂糖, 葱, 味精, 辣椒粉, 蒜, 食品用香精, 火鸡味复合调味料, 火鸡肉, 姜, 辣椒油树脂, 辣椒红, 5'-呈味核苷酸二钠, 胡椒粉, 芝麻油, 黄原胶, 山梨酸钾, 三氯蔗糖]
+      vegetable: [芝麻, 海苔, 香葱片]
+    fingerprint:
+      chicken_flavor_type: none
+      capsicum_oleoresin: true
+      paprika_oleoresin: true
+      syrup_system: []
+      umami_stack: [味精, 呈味核苷酸二钠]
+    ai_inferred: []
