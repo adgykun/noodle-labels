@@ -1,0 +1,50 @@
+id: sanyang-buldak-cheese-fire-chicken
+name: "三养辣鸡肉芝士味拌面（油炸方便面）"
+brand: "三养"
+manufacturer: "三养食品(株)"
+market: CN
+barcode: "8801073141735"
+status: unverified
+versions:
+  - as_of: "2026-12-30"
+    evidence: "data/sanyang-buldak-cheese-fire-chicken/2026-12-30-03-ingredients.jpg"
+    originals:
+      - "data/sanyang-buldak-cheese-fire-chicken/2026-12-30-01-front.jpg"
+      - "data/sanyang-buldak-cheese-fire-chicken/2026-12-30-02-product.jpg"
+      - "data/sanyang-buldak-cheese-fire-chicken/2026-12-30-03-ingredients.jpg"
+      - "data/sanyang-buldak-cheese-fire-chicken/2026-12-30-04-back-2.jpg"
+    ingredient_crop: "data/sanyang-buldak-cheese-fire-chicken/2026-12-30-ingredients-crop.webp"
+    source_url: null
+    ocr_text: |
+      三养辣鸡肉芝士味拌面(油炸方便面)
+      净含量：面饼+方便调料140克×5包
+      面饼：102克×5包
+      原产国：韩国
+      配料：面饼(小麦粉，醋酸酯淀粉，棕榈油，谷朊粉，食用盐，甘油，磷脂，聚甘油脂肪酸酯，瓜尔胶，碳酸钾，碳酸钠，磷酸氢二钠，维生素E，食用香精，柠檬酸，核黄素)，复合调味酱包(水，干酪味复合调味料(含乳酸)，酱油味复合调味料(含5'-呈味核苷酸二钠，甜菊糖苷)，白砂糖，食用香精，大豆油，辣椒味固体复合调味料(含二氧化硅，5'-肌苷酸二钠，5'-鸟苷酸二钠，辣椒红)，辣椒粉，醋酸酯淀粉，洋葱，大蒜，辣椒油，辣椒油树脂，黑胡椒粉，咖喱味复合调味料(含5'-呈味核苷酸二钠)，乳酸菌发酵粉(乳酸乳球菌乳亚种，食用香精，麦芽糊精))，复合调味粉包(双重干酪味复合调味料(含酪蛋白酸钠，乳酸，胭脂树橙)，白砂糖，麦芽糊精，干酪味复合调味料(含辛烯基琥珀酸淀粉钠，酪蛋白酸钠)，欧芹)。
+      致敏物质提示：本产品含有含麸质的谷物制品、大豆制品、乳制品以及坚果制品。
+      「芝士」为干酪，成品含干酪0.74%，源自干酪味复合调味料。
+      生产日期：见包装正面喷码处(年/月/日)
+      保质期至：见包装正面喷码处(年/月/日)
+      贮存条件：请置于阴凉干燥处，避免阳光直射。
+      进口商/代理商：三养食品(上海)有限公司
+      地址：上海市闵行区申昆路2377号4幢901-2102室
+      消费者服务热线：400-058-8090
+      生产企业在华注册编号：CKOR20012205170127
+      营养成分表（每份(140克) NRV%）：
+      能量 2245千焦 27%
+      蛋白质 12.5克 21%
+      脂肪 16.7克 28%
+      碳水化合物 83.2克 28%
+      钠 1778毫克 89%
+      条码：8801073141735
+    sections:
+      cake: [小麦粉, 醋酸酯淀粉, 棕榈油, 谷朊粉, 食用盐, 甘油, 磷脂, 聚甘油脂肪酸酯, 瓜尔胶, 碳酸钾, 碳酸钠, 磷酸氢二钠, 维生素E, 食用香精, 柠檬酸, 核黄素]
+      sauce: [水, 干酪味复合调味料, 乳酸, 酱油味复合调味料, 5'-呈味核苷酸二钠, 甜菊糖苷, 白砂糖, 食用香精, 大豆油, 辣椒味固体复合调味料, 二氧化硅, 5'-肌苷酸二钠, 5'-鸟苷酸二钠, 辣椒红, 辣椒粉, 醋酸酯淀粉, 洋葱, 大蒜, 辣椒油, 辣椒油树脂, 黑胡椒粉, 咖喱味复合调味料, 乳酸菌发酵粉, 乳酸乳球菌乳亚种, 麦芽糊精, 复合调味粉包, 双重干酪味复合调味料, 酪蛋白酸钠, 胭脂树橙, 辛烯基琥珀酸淀粉钠, 欧芹]
+      vegetable: []
+    fingerprint:
+      chicken_flavor_type: none
+      capsicum_oleoresin: true
+      paprika_oleoresin: true
+      syrup_system: []
+      umami_stack: [呈味核苷酸二钠]
+    ai_inferred: []
