@@ -1,0 +1,42 @@
+id: sanyang-buldak-2x-fire-chicken
+name: "三养双倍辣鸡肉味拌面（油炸方便面）"
+brand: "三养"
+manufacturer: "三养食品(株)"
+market: CN
+barcode: null
+status: unverified
+versions:
+  - as_of: "2026-12-30"
+    evidence: "data/sanyang-buldak-2x-fire-chicken/2026-12-30-03-ingredients.jpg"
+    originals:
+      - "data/sanyang-buldak-2x-fire-chicken/2026-12-30-01-front.jpg"
+      - "data/sanyang-buldak-2x-fire-chicken/2026-12-30-02-product.jpg"
+      - "data/sanyang-buldak-2x-fire-chicken/2026-12-30-03-ingredients.jpg"
+      - "data/sanyang-buldak-2x-fire-chicken/2026-12-30-04-ingredients-screenshot.jpg"
+    ingredient_crop: "data/sanyang-buldak-2x-fire-chicken/2026-12-30-ingredients-crop.webp"
+    source_url: null
+    ocr_text: |
+      原产国：韩国
+      配料：面饼(小麦粉，醋酸酯淀粉，棕榈油，谷朊粉，食用盐，大豆油，水，碳酸钾，碳酸钠，磷酸氢二钠，六偏磷酸钠，柠檬酸，瓜尔胶，维生素E，食用香精，磷脂，核黄素)，复合调味酱包(水，食用香精(鸡肉味)，酿造酱油，白砂糖，红甜椒粉，大豆油，洋葱粉，红辣椒调味粉(红辣椒粉，味精)，食用盐，大蒜粉，醋酸酯淀粉，酵母抽提物，黑胡椒粉，咖喱粉)，配菜包(芝麻，紫菜)。
+      致敏物质提示：本产品含有小麦制品及大豆制品，可能含有鱼，鸡蛋，牛奶及甲壳纲类动物。
+      进口商：宁波保税区宁兴优贝国际贸易有限公司
+      地址：浙江省宁波保税区兴业二路18号2幢205室 / 电话：0574-8799-0904
+      代理商：三养食品(上海)有限公司 / 地址：上海闵行区申昆路2377号4幢901-2102室
+      消费者服务热线：400-058-8090
+      生产日期：见外包装喷码处(年/月/日)
+      保质期至：见外包装喷码处(年/月/日)
+      贮存条件：请置于阴凉干燥处，避免阳光直射。
+      在华注册编号：CKOR20012205170129
+      产品名称：三养双倍辣鸡肉味拌面(油炸方便面)
+      净含量：700克（面饼107.3克+复合调味酱包31.8克+配菜包0.9克）X5
+    sections:
+      cake: [小麦粉, 醋酸酯淀粉, 棕榈油, 谷朊粉, 食用盐, 大豆油, 水, 碳酸钾, 碳酸钠, 磷酸氢二钠, 六偏磷酸钠, 柠檬酸, 瓜尔胶, 维生素E, 食用香精, 磷脂, 核黄素]
+      sauce: [水, 食用香精, 鸡肉味, 酿造酱油, 白砂糖, 红甜椒粉, 大豆油, 洋葱粉, 红辣椒调味粉, 红辣椒粉, 味精, 食用盐, 大蒜粉, 醋酸酯淀粉, 酵母抽提物, 黑胡椒粉, 咖喱粉]
+      vegetable: [芝麻, 紫菜]
+    fingerprint:
+      chicken_flavor_type: none
+      capsicum_oleoresin: false
+      paprika_oleoresin: false
+      syrup_system: []
+      umami_stack: [味精, 酵母抽提物]
+    ai_inferred: []
